@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Age Calculator</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    /* Ad Space Containers */
+    .ad-banner-wide {
+      width: 100%;
+      max-width: 728px;
+      min-height: 90px;
+      background: rgba(255, 255, 255, 0.15);
+      border: 2px dashed rgba(255, 255, 255, 0.6);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .ad-banner-inline {
+      width: 100%;
+      min-height: 100px;
+      margin-top: 20px;
+      background: #f1f5f9;
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+      text-align: center;
+      padding: 10px;
+    }
+
+    .ad-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+      margin-bottom: 4px;
+    }
+
+    .ad-size-hint {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #1e293b;
+      margin-bottom: 8px;
+      font-size: 28px;
+    }
+
+    p.subtitle {
+      color: #64748b;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #334155;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 16px;
+      color: #1e293b;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="date"]:focus {
+      border-color: #4f46e5;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover {
+      background: #4338ca;
+    }
+
+    .results-wrapper {
+      display: none;
+      margin-top: 24px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #64748b;
+      font-weight: 700;
+      margin: 18px 0 10px;
+      text-align: left;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .result-card {
+      background: #f8fafc;
+      padding: 14px 8px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .result-card span {
+      display: block;
+      font-size: 22px;
+      font-weight: 700;
+      color: #4f46e5;
+      word-break: break-word;
+    }
+
+    .result-card small {
+      color: #64748b;
+      font-size: 12px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .birthday-banner {
+      margin-top: 18px;
+      background: #eef2ff;
+      border: 1px solid #c7d2fe;
+      padding: 16px;
+      border-radius: 12px;
+      color: #312e81;
+    }
+
+    .birthday-banner h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      color: #4338ca;
+    }
+
+    .birthday-banner p {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .birthday-banner small {
+      display: block;
+      margin-top: 4px;
+      font-size: 13px;
+      color: #4f46e5;
+    }
+
+    .error {
+      color: #dc2626;
+      margin-top: 15px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP LEADERBOARD AD SPACE (728x90 Desktop / Responsive Mobile) -->
+  <div class="ad-banner-wide" id="top-ad-slot">
+    <span class="ad-label">Advertisement</span>
+    <span class="ad-size-hint">Top Banner Ad Space (728x90 / Responsive)</span>
+    <!-- PASTE YOUR GOOGLE ADSENSE OR AD NETWORK CODE HERE -->
+  </div>
+
+  <!-- MAIN CALCULATOR CARD -->
+  <div class="container">
+    <h1>Age Calculator</h1>
+    <p class="subtitle">Select your date of birth to see detailed age stats</p>
+
+    <div class="input-group">
+      <label for="dob">Date of Birth</label>
+      <input type="date" id="dob">
+    </div>
+
+    <button onclick="calculateAge()">Calculate Age</button>
+
+    <p class="error" id="errorMsg">Please select a valid birth date in the past.</p>
+
+    <div class="results-wrapper" id="resultsWrapper">
+      <!-- Exact Age -->
+      <div class="section-title">Exact Age</div>
+      <div class="grid-3">
+        <div class="result-card">
+          <span id="years">0</span>
+          <small>Years</small>
+        </div>
+        <div class="result-card">
+          <span id="months">0</span>
+          <small>Months</small>
+        </div>
+        <div class="result-card">
+          <span id="days">0</span>
+          <small>Days</small>
+        </div>
+      </div>
+
+      <!-- Total Time Lived -->
+      <div class="section-title">Total Time Lived</div>
+      <div class="grid-3">
+        <div class="result-card">
+          <span id="totalWeeks">0</span>
+          <small>Weeks</small>
+        </div>
+        <div class="result-card">
+          <span id="totalDays">0</span>
+          <small>Days</small>
+        </div>
+        <div class="result-card">
+          <span id="totalHours">0</span>
+          <small>Hours</small>
+        </div>
+      </div>
+
+      <!-- Next Birthday Countdown -->
+      <div class="birthday-banner">
+        <h3>Next Birthday Countdown</h3>
+        <p id="bdayCountdown">0 Months, 0 Days</p>
+        <small id="bdayDayOfWeek">Falls on a Monday</small>
+      </div>
+
+      <!-- IN-CONTENT RECTANGLE AD SPACE (336x280 / 300x250 / Responsive) -->
+      <div class="ad-banner-inline" id="inline-ad-slot">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-size-hint">In-Card Banner Ad Space (300x250 / Responsive)</span>
+        <!-- PASTE YOUR GOOGLE ADSENSE OR AD NETWORK CODE HERE -->
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM LEADERBOARD AD SPACE (728x90 Desktop / Responsive Mobile) -->
+  <div class="ad-banner-wide" id="bottom-ad-slot">
+    <span class="ad-label">Advertisement</span>
+    <span class="ad-size-hint">Bottom Banner Ad Space (728x90 / Responsive)</span>
+    <!-- PASTE YOUR GOOGLE ADSENSE OR AD NETWORK CODE HERE -->
+  </div>
+
+  <script>
+    document.getElementById("dob").max = new Date().toISOString().split("T")[0];
+
+    function calculateAge() {
+      const dobInput = document.getElementById("dob").value;
+      const errorMsg = document.getElementById("errorMsg");
+      const resultsWrapper = document.getElementById("resultsWrapper");
+
+      if (!dobInput) {
+        errorMsg.style.display = "block";
+        resultsWrapper.style.display = "none";
+        return;
+      }
+
+      const [bYear, bMonth, bDay] = dobInput.split("-").map(Number);
+      const birthDate = new Date(bYear, bMonth - 1, bDay);
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+      if (birthDate > today) {
+        errorMsg.style.display = "block";
+        resultsWrapper.style.display = "none";
+        return;
+      }
+
+      errorMsg.style.display = "none";
+
+      // 1. Exact Years, Months, Days
+      let years = today.getFullYear() - birthDate.getFullYear();
+      let months = today.getMonth() - birthDate.getMonth();
+      let days = today.getDate() - birthDate.getDate();
+
+      if (days < 0) {
+        months--;
+        const previousMonthDays = new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+        days += previousMonthDays;
+      }
+
+      if (months < 0) {
+        years--;
+        months += 12;
+      }
+
+      // 2. Total Weeks, Days, Hours
+      const diffMs = now - birthDate;
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const totalWeeks = Math.floor(totalDays / 7);
+      const totalHours = Math.floor(diffMs / (1000 * 60 * 60));
+
+      // 3. Next Birthday Countdown
+      let nextBday = new Date(today.getFullYear(), birthDate.getMonth(), birthDate.getDate());
+      if (nextBday < today) {
+        nextBday.setFullYear(today.getFullYear() + 1);
+      }
+
+      const dayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const bdayWeekday = dayNames[nextBday.getDay()];
+
+      if (nextBday.getTime() === today.getTime()) {
+        document.getElementById("bdayCountdown").textContent = "Happy Birthday! Today is your birthday!";
+        document.getElementById("bdayDayOfWeek").textContent = `Turning ${years} today`;
+      } else {
+        let bMonths = nextBday.getMonth() - today.getMonth();
+        let bDays = nextBday.getDate() - today.getDate();
+
+        if (bDays < 0) {
+          bMonths--;
+          const prevMonthDays = new Date(nextBday.getFullYear(), nextBday.getMonth(), 0).getDate();
+          bDays += prevMonthDays;
+        }
+        if (bMonths < 0) {
+          bMonths += 12;
+        }
+
+        const totalDaysLeft = Math.ceil((nextBday - today) / (1000 * 60 * 60 * 24));
+        document.getElementById("bdayCountdown").textContent = `${bMonths} Months, ${bDays} Days (${totalDaysLeft} days left)`;
